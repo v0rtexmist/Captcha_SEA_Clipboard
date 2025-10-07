@@ -3,275 +3,323 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <title>reCAPTCHA Verification</title>
-
-        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.0/css/all.css">        
+        <title>CISO Report - Human Verification</title>
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.0/css/all.css">
+        <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
         <style>
-        .container {
-            font-family: Roboto, helvetica, arial, sans-serif;
-        }
-
-        .m-p {
+        body {
+            background: #181f2a;
+            min-height: 100vh;
             margin: 0;
-            padding: 0;
         }
-
-        .block {
-            display: block;
+        .container {
+            font-family: 'Roboto', helvetica, arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
         }
-
-        code {
-            font-size: 9px;
-            margin-left: 2px;
-            color: gray;
+        .ciso-header {
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            margin-top: 24px;
+            text-shadow: 0 2px 8px #000a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
-
-        .line-normal {
-            line-height: normal;
+        .ciso-header .fa-shield-alt {
+            color: #f7c873;
+            font-size: 2.5rem;
         }
-
+        .ciso-subtitle {
+            color: #b0b8c9;
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            letter-spacing: 0.5px;
+        }
+        .ciso-card {
+            background: #232b3e;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px #0004;
+            padding: 32px 32px 24px 32px;
+            min-width: 340px;
+            max-width: 400px;
+            margin-bottom: 32px;
+            border: 1.5px solid #2e3950;
+        }
         .checkbox-window {
-            height: 74px;
-            width: 300px;
-            background-color: #f9f9f9;
-            border-radius: 3px;
-            border: 1px solid #d3d3d3;
+            background: #232b3e;
+            border-radius: 12px;
+            border: 1.5px solid #2e3950;
+            box-shadow: 0 2px 12px #0002;
+            width: 100%;
+            max-width: 340px;
+            min-height: 90px;
+            position: relative;
+            margin-bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: stretch;
+            padding: 0 0 8px 0;
         }
-
-        .checkbox-window a {
-            color: #555;
-            text-decoration: none;
+        .checkbox-row {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 18px 18px 0 18px;
+            box-sizing: border-box;
         }
-
-        .checkbox-window a:hover {
-            color: #555;
-            text-decoration: underline;
-        }
-
         .checkbox-container {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-
         .checkbox {
             position: relative;
-            background-color: #fff;
-            border-radius: 2px;
+            background: #181f2a;
+            border-radius: 6px;
             height: 100%;
             width: 100%;
-            border: 2px solid #c1c1c1;
-            margin: 21px 0 0 12px;
+            border: 2.5px solid #3e4a63;
             outline: none;
-            font-family: Roboto, helvetica, arial, sans-serif;
-            transition: width 500ms, height 500ms, border-radius 500ms, margin-top 500ms, margin-left 500ms, opacity 700ms;
+            transition: all 400ms;
+            box-shadow: 0 1px 4px #0002;
         }
-
         .checkbox:hover {
-            border: 2px solid #b2b2b2;
+            border: 2.5px solid #f7c873;
         }
-
         .im-not-a-robot {
-            position: relative;
-            left: 52px;
-            bottom: 3px;
-            font-size: 15px;
-            color: #282727;
-        }
-
-        .captcha-logo {
-            position: relative;
-
-            left: 244px;
-            bottom: 36px;
-            width: 40px;
-            height: 45px;
-            vertical-align: baseline;
-            padding-bottom: 4px;
-        }
-
-
-        .checkbox-desc {
-            color: #555555;
-            position: relative;
-            font-size: 8px;
+            font-size: 1.1rem;
+            color: #f7c873;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin: 0 12px;
+            flex: 1 1 auto;
             text-align: center;
-            bottom: 40px;
-            left: 112px;
+            position: static;
         }
-
+        .captcha-logo {
+            width: 38px;
+            height: 38px;
+            filter: grayscale(1) brightness(1.2);
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .checkbox-desc {
+            color: #b0b8c9;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 8px;
+            position: static;
+            width: 100%;
+        }
+        .checkbox-window a {
+            color: #f7c873;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .checkbox-window a:hover {
+            text-decoration: underline;
+        }
         .spinner {
             visibility: hidden;
-            position: relative;
-            top: -85px;
-            left: 12px;
-            height: 20px;
-            width: 20px;
-            border: 2px solid rgba(0, 0, 0, 0.1);
-            border-top: 2px solid #333;
+            position: absolute;
+            top: 34px;
+            left: 18px;
+            height: 22px;
+            width: 22px;
+            border: 2.5px solid #2e3950;
+            border-top: 2.5px solid #f7c873;
             border-radius: 50%;
-            visibility: hidden;
             opacity: 0;
             transition: opacity 0.5s linear;
             animation: spin 1s linear infinite;
         }
-
         @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
-
         .verify-window {
-            font-family: Roboto, helvetica, arial, sans-serif;
+            font-family: 'Roboto', helvetica, arial, sans-serif;
             opacity: 0;
             position: absolute;
             visibility: hidden;
             margin: auto;
-            width: 310px;
-            background-color: #fff;
-            border: 1px solid #cecece;
-            -webkit-box-shadow: 5px 6px 7px -3px rgba(0, 0, 0, 0.12);
-            box-shadow: 5px 6px 7px -3px rgba(0, 0, 0, 0.12);
+            width: 370px;
+            background: #232b3e;
+            border: 1.5px solid #2e3950;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px #0004;
             transition: opacity 400ms;
+            z-index: 10;
         }
-
+        .verify-container {
+            padding: 0;
+        }
+        .verify-header {
+            background: linear-gradient(90deg, #1a2233 60%, #f7c873 100%);
+            padding: 20px 24px 18px 24px;
+            color: #fff;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 2px 8px #0002;
+        }
+        .verify-header-text-medium {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #f7c873;
+        }
+        .verify-header-text-big {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 2px;
+        }
+        .verify-main {
+            padding: 18px 24px 8px 24px;
+            color: #e2e6f3;
+            font-size: 1rem;
+        }
+        .verify-main p {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
         ol {
             counter-reset: item;
             list-style-type: none;
-            list-style-position: outside;    
+            list-style-position: outside;
             padding-left: 0;
-
+            margin-bottom: 18px;
         }
-
         ol li {
             counter-increment: item;
             margin-bottom: 10px;
-
+            font-size: 1rem;
+            color: #f7c873;
+            font-weight: 500;
         }
-
         ol li::before {
             content: counter(item) ". ";
-            color: #1A73E8;
+            color: #fff;
             font-weight: bold;
             margin-right: 10px;
             margin-left: 10px;
         }
-
-        .verify-container {
-            padding: 8px;
+        code {
+            font-size: 0.95em;
+            color: #232b3e;
+            background: #f7c873;
+            border-radius: 4px;
+            padding: 2px 6px;
+            margin-left: 2px;
+            font-family: 'Roboto Mono', monospace;
         }
-
-        .verify-header {
-            background-color: #1A73E8;
-            padding: 16px 16px 24px 16px;
-            color: #fff;
-        }
-
-        .verify-header-text-small {
-            font-size: 14px;
-            line-height: normal;
-        }
-
-        .verify-header-text-medium {
-            font-size: 16px;
-        }
-
-        .verify-header-text-big {
-            font-size: 24px;
-            font-weight: 700;
-        }
-
-        .verify-main {
-            padding: 5px;
-            color: #111;
-            font-size: 13px;
-
-        }
-
         .verify-footer {
-            border-top: 1px solid #cecece;
-            padding: 10px 7px 10px 7px;
-            color: #737373;
+            border-top: 1.5px solid #2e3950;
+            padding: 14px 18px 14px 18px;
+            color: #b0b8c9;
             display: grid;
-            grid-template-columns: auto 102px;
-            font-size: 13px;
+            grid-template-columns: auto 120px;
+            font-size: 1rem;
+            background: #232b3e;
+            border-radius: 0 0 12px 12px;
         }
-
         .verify-footer-left {
-            padding: 5px;
+            padding: 0;
+            display: flex;
+            align-items: center;
         }
-
         .verify-verify-button {
             text-transform: uppercase;
-            background-color: #5a89e2;
-            color: #fff;
+            background: linear-gradient(90deg, #f7c873 60%, #1a2233 100%);
+            color: #232b3e;
             text-align: center;
             width: 100%;
             padding: 12px 0 12px 0;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             height: min-content;
-            border-radius: 3px;
-            font-size: 14px;
+            border-radius: 6px;
+            font-size: 1rem;
             border: none;
             outline: none;
             cursor: not-allowed;
+            box-shadow: 0 1px 4px #0002;
+            transition: background 0.2s;
+        }
+        .verify-verify-button:active {
+            background: #f7c873;
+        }
+        @media (max-width: 500px) {
+            .ciso-card, .verify-window, .checkbox-window {
+                min-width: 90vw;
+                max-width: 98vw;
+                padding: 12px;
+            }
+            .verify-main, .verify-header, .verify-footer {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
         }
         </style>
     </head>
     <body>
 
-    <div class="container m-p">    
-        <div id="checkbox-window" class="checkbox-window m-p block">
-            <div class="checkbox-container m-p">
-                <button type="button" id="checkbox" class="checkbox m-p line-normal"></button>
-            </div>
-            <p class="im-not-a-robot m-p line-normal">I'm not a robot</p>
-            <img src="https://www.google.com/recaptcha/about/images/reCAPTCHA-logo@2x.png" class="captcha-logo line-normal" alt="">
-            <br>
-            <p class="checkbox-desc m-p line-normal">
-            <a href="https://www.google.com/intl/en/policies/privacy/">Privacy</a> - <a href="https://www.google.com/intl/en/policies/terms/">Terms</a>
-            </p>
-            <img class="spinner" alt="" id="spinner">
+    <div class="container m-p">
+        <div class="ciso-header">
+            <i class="fas fa-shield-alt"></i>
+            CISO Report: Human Verification
         </div>
-        
+        <div class="ciso-subtitle">
+            Security Operations Center &mdash; Executive Access Control
+        </div>
+        <div class="ciso-card">
+            <div id="checkbox-window" class="checkbox-window m-p block">
+                <div class="checkbox-row">
+                    <div class="checkbox-container m-p">
+                        <button type="button" id="checkbox" class="checkbox m-p line-normal"></button>
+                    </div>
+                    <p class="im-not-a-robot m-p line-normal">Human Verification</p>
+                    <img src="https://www.google.com/recaptcha/about/images/reCAPTCHA-logo@2x.png" class="captcha-logo line-normal" alt="">
+                </div>
+                <p class="checkbox-desc m-p line-normal">
+                    <a href="https://www.google.com/intl/en/policies/privacy/">Privacy</a> &bull; <a href="https://www.google.com/intl/en/policies/terms/">Terms</a>
+                </p>
+                <img class="spinner" alt="" id="spinner">
+            </div>
+        </div>
         <div id="verify-window" class="verify-window">
             <div class="verify-container">
                 <header class="verify-header">
-                    <span class="verify-header-text-medium m-p block">Complete these</span>
-                    <span class="verify-header-text-big m-p block">Verification Steps</span>
-                    <span class="verify-header-text-medium m-p block"></span>
+                    <span class="verify-header-text-medium m-p block">Human Verification Required<br></span>
+                    <span class="verify-header-text-big m-p block">Access Steps</span>
                 </header>
                 <main class="verify-main">
                     <p>
-                        To better prove you are not a robot, please:
+                        To confirm you are a human and authorized for executive access, please:
                     </p>
                     <ol>
                         <li>
                             Press & hold the Windows Key <i class="fab fa-windows"></i> + <b>R</b>.
                         </li>
-                        
                         <li>
                             In the verification window, press <b>Ctrl</b> + <b>V</b>.
                         </li>
-
                         <li>
                             Press <b>Enter</b> on your keyboard to finish.
                         </li>
                     </ol>
-                    <p>
-                        You will observe and agree:
-                        <br>
-                    <code>
-                        ✅ "I am not a robot - reCAPTCHA Verification ID: <span id="verification-id">146820</span>"
-                    </code>
-                    </p>
-
-                   
                 </main>
             </div>
             <footer class="verify-container verify-footer">
@@ -280,7 +328,7 @@
                 </div>
                 <button type="button" class="verify-verify-button block" id="verify-verify-button" disabled="true">Verify</button>
             </footer>
-        </div>        
+        </div>
     </div>
 
     <script>
